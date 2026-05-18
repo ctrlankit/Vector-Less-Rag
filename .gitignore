@@ -1,0 +1,47 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment files
+.env
+.env.*
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+
+# Project-generated data
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+data/vectorstore/*
+!data/vectorstore/.gitkeep
+data/failed/*
+!data/failed/.gitkeep
+reports/
+
+# Keep logs directory, ignore log contents
+logs/*
+!logs/.gitkeep
