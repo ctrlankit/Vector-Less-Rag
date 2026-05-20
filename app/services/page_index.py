@@ -91,15 +91,22 @@ def print_tree(nodes, indent=0):
         if node.get("nodes"):
             print_tree(node["nodes"], indent + 1)
 
+
 ## Compress tree to save tokens
 def compress(nodes):
     out = []
     for n in nodes:
+        text_preview = (
+            n.get("summary")
+            or n.get("prefix_summary")
+            or n.get("text", "")
+        )
+
         entry = {
             "node_id": n["node_id"],
             "title": n["title"],
             "page": n.get("page_index", "?"),
-            "summary": n.get("text", "")[:150],  # first 150 chars
+            "text_preview": text_preview[:300],
         }
         if n.get("nodes"):
             entry["children"] = compress(n["nodes"])
@@ -107,6 +114,17 @@ def compress(nodes):
     return out
 
 
-# if __name__ == "__main__":
-#     get_document = asyncio.run(get_document_tree("pi-cmp8idivp000801qzn7qtc5ft"))
-#     print(json.dumps(get_document, indent=2))
+def find_nodes_by_ids(tree: list, target_ids: list) -> list:
+    """Recursively walk the tree and collect nodes matching target_ids."""
+    found = []
+    for node in tree:
+        if node["node_id"] in target_ids:
+            found.append(node)
+        if node.get("nodes"):
+            found.extend(find_nodes_by_ids(node["nodes"], target_ids))
+    return found
+
+
+if __name__ == "__main__":
+    get_document = asyncio.run(get_document_tree("pi-cmp8idivp000801qzn7qtc5ft"))
+    print(json.dumps(get_document, indent=2))
